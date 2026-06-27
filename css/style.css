@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
 
 :root {
   --primary-color: #0E2A47;
@@ -7,8 +7,8 @@
   --white: #FFFFFF;
   --dark: #1A1A1A;
   --accent-color: #E5D3A1;
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Poppins', sans-serif;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Montserrat', sans-serif;
   --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --glass-bg: rgba(255, 255, 255, 0.1);
   --glass-border: rgba(255, 255, 255, 0.2);
@@ -325,10 +325,22 @@ ul {
   justify-content: center;
   text-align: center;
   position: relative;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  overflow: hidden;
   color: var(--white);
+  background: var(--primary-color);
+}
+
+.page-header-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -2;
+  object-fit: cover;
 }
 
 .page-header::before {
@@ -339,6 +351,7 @@ ul {
   width: 100%;
   height: 100%;
   background: rgba(14, 42, 71, 0.7);
+  z-index: -1;
 }
 
 .page-header-content {
@@ -948,4 +961,60 @@ ul {
   .timeline-item:nth-child(even) { padding-left: 50px; }
   .timeline-dot { left: 12px; right: auto; }
   .timeline-item:nth-child(even) .timeline-dot { left: 12px; }
+}
+
+/* Floating Video */
+.floating-video-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 250px;
+    height: 150px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    z-index: 1000;
+    transition: var(--transition);
+    border: 2px solid var(--luxury-gold);
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.close-floating-video {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(14, 42, 71, 0.8);
+    color: white;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.close-floating-video:hover {
+    background: var(--luxury-gold);
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .floating-video-container {
+        width: 180px;
+        height: 100px;
+        bottom: 20px;
+        right: 20px;
+    }
 }

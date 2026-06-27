@@ -120,4 +120,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resetInterval();
   }
+
+  // Floating Video Close Logic
+  const closeFloatingVideo = document.querySelector('.close-floating-video');
+  const floatingVideoContainer = document.querySelector('.floating-video-container');
+  if (closeFloatingVideo && floatingVideoContainer) {
+    closeFloatingVideo.addEventListener('click', () => {
+      floatingVideoContainer.style.display = 'none';
+    });
+  }
 });
